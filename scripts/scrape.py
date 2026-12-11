@@ -65,6 +65,7 @@ def main(refresh: bool = False) -> int:
                     parsed = {k: prev[k] for k in ("text", "tables", "batches", "regs", "all_batches") if k in prev}
                 else:
                     parsed = {"text": "", "tables": [], "batches": [], "regs": [], "all_batches": False}
+        parsed["batches"] = [b for b in parsed.get("batches", []) if N.keep_id(b)]  # rules may have tightened
         alerts.append({**row, "kinds": N.kinds(row["title"], row["type"]), **parsed})
     alerts.sort(key=lambda a: a["date"] or "", reverse=True)
     if old and not refresh and list(old.values()) == alerts:

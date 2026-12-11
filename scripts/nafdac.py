@@ -105,15 +105,23 @@ def norm_id(s: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", s.upper())
 
 
+DATE_LIKE = re.compile(r"^((19|20)\d{2}|\d{1,2}[/-]\d{2,4}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})$")
+
+
+def keep_id(tok: str) -> bool:
+    n = norm_id(tok)
+    return len(n) >= 3 and bool(re.search(r"\d", n)) and not NOT_ID.match(n) and not DATE_LIKE.match(tok.strip())
+
+
 def split_ids(value: str) -> list[str]:
     value = re.sub(r"\(.*?\)", " ", value)  # "02-3457 (Fake)" -> "02-3457"
     parts = re.split(r"[,;]|\s+and\s+|\s*&\s*|\s{2,}|\s+/\s+", value)
     out = []
     for p in parts:
         for tok in p.split():
-            n = norm_id(tok)
-            if len(n) >= 3 and re.search(r"\d", n) and not NOT_ID.match(n):
-                out.append(tok.strip(".,;:"))
+            tok = tok.strip(".,;:")
+            if keep_id(tok):
+                out.append(tok)
     return out
 
 

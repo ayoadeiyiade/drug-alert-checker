@@ -67,7 +67,7 @@ def test_genuine_vs_fake_table_kept_for_display():
 
 @pytest.mark.parametrize("value,expect", [
     ("BP5203", ["BP5203"]), ("All Batches", []), ("H0223B08, H4239A70", ["H0223B08", "H4239A70"]),
-    ("02-3457 (Fake)", ["02-3457"]), ("Not declared", []), ("Unknown", []), ("8054HA and 8054HB", ["8054HA", "8054HB"])])
+    ("02-3457 (Fake)", ["02-3457"]), ("Not declared", []), ("Unknown", []), ("8054HA and 8054HB", ["8054HA", "8054HB"]), ("12/2017", []), ("2018", []), ("569", ["569"])])
 def test_split_ids(value, expect):
     assert N.split_ids(value) == expect
 
