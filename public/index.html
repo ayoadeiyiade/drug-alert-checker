@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NaijaDrugCheck · has NAFDAC flagged this medicine?</title>
+<meta name="description" content="Search every NAFDAC recall and safety alert by medicine name, batch number or NAFDAC number. Free, updated daily, with steps to check a medicine and report a fake.">
+<meta property="og:title" content="NaijaDrugCheck">
+<meta property="og:description" content="Has NAFDAC flagged this medicine? Search every recall and fake-drug alert by name, batch or NAFDAC number.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23166534'/%3E%3Cpath d='M9 16h14M16 9v14' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAFAF8;color:#16181C;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.55}
+a{color:#166534}
+:focus-visible{outline:2px solid #166534;outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 64px}
+header{padding:34px 0 10px}
+h1{margin:0 0 8px;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.lede{margin:0;color:#3A3F47;font-size:17px;max-width:680px}
+form{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+input[type=search],select{min-height:48px;padding:0 14px;border:1px solid #C9CBC6;border-radius:8px;background:#fff;font:inherit}
+input[type=search]{flex:1 1 280px;font-size:17px}
+button.go{min-height:48px;padding:0 20px;border:0;border-radius:8px;background:#166534;color:#fff;font:inherit;font-weight:500;cursor:pointer}
+.status{font-size:14px;color:#4A4F57;margin:0 0 18px}
+.notice{border-radius:10px;padding:14px 16px;margin:0 0 16px;font-size:15px}
+.notice.ok{background:#F4F8F5;border:1px solid #CFE3D5}
+.notice.warn{background:#FFF8EB;border:1px solid #F1DDB4}
+.notice p{margin:0 0 6px}.notice p:last-child{margin:0}
+.res-head{font-size:15px;font-weight:600;margin:6px 0 10px}
+.card{background:#fff;border:1px solid #E2E3DF;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.card.hit{border-color:#B91C1C;box-shadow:0 0 0 1px #B91C1C}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:#4A4F57;margin-bottom:4px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;letter-spacing:.01em}
+.b-falsified{background:#FEE2E2;color:#991B1B}.b-substandard{background:#FFEDD5;color:#9A3412}
+.b-unregistered{background:#FEF3C7;color:#92400E}.b-banned{background:#FEE2E2;color:#991B1B}
+.b-recall{background:#E0E7FF;color:#3730A3}.b-safety{background:#E5E7EB;color:#374151}
+.card h3{margin:0 0 4px;font-size:17px;line-height:1.35}
+.card h3 a{color:#16181C;text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.ids{font-size:13px;color:#3A3F47;margin-top:6px}
+.chip{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:12px;background:#F2F2EE;border-radius:4px;padding:1px 6px;margin:2px 4px 2px 0}
+.found{background:#FEF2F2;border-radius:8px;padding:10px 12px;margin:8px 0 4px;font-size:14px}
+mark{background:#FDE68A;padding:0 2px;border-radius:2px}
+details{margin-top:8px}
+summary{cursor:pointer;font-size:14px;color:#166534;min-height:32px;display:flex;align-items:center}
+.body{font-size:14px;color:#2B2F36;white-space:pre-line}
+table{border-collapse:collapse;font-size:13px;margin:8px 0;width:100%}
+td{border:1px solid #E2E3DF;padding:5px 8px;vertical-align:top}
+.scroll{overflow-x:auto}
+h2.sec{font-size:22px;margin:40px 0 10px}
+.steps{padding-left:22px}.steps li{margin-bottom:10px}
+.more{display:block;margin:6px auto 0;min-height:44px;padding:0 18px;border:1px solid #C9CBC6;background:#fff;border-radius:8px;font:inherit;cursor:pointer}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid #E2E3DF;font-size:13px;color:#4A4F57}
+.empty{padding:24px 0;color:#4A4F57;text-align:center}
+@media (max-width:560px){h1{font-size:27px}button.go{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Has NAFDAC flagged this medicine?</h1>
+<p class="lede">Search every NAFDAC recall, fake-drug and safety alert by medicine name, batch number or NAFDAC number. Type what's printed on the pack.</p>
+</header>
+
+<form id="f" role="search">
+<input id="q" type="search" placeholder="e.g. Amoxicillin, BP5203 or 04-1234" aria-label="Medicine name, batch number or NAFDAC number" autocomplete="off" autocapitalize="off" spellcheck="false">
+<select id="type" aria-label="Product type"><option value="">All products</option><option>Drugs</option><option>Food</option><option>Cosmetics</option><option>Medical devices</option><option value="Other">Other</option></select>
+<button class="go" type="submit">Search</button>
+</form>
+<p class="status" id="status">Loading NAFDAC alerts…</p>
+
+<div id="out" aria-live="polite"></div>
+
+<section>
+<h2 class="sec">How to check a medicine yourself</h2>
+<p>No alert doesn't mean a medicine is genuine. NAFDAC only publishes alerts for fakes it has found. Before you buy or use a medicine:</p>
+<ol class="steps">
+<li><strong>Check the NAFDAC number is real.</strong> Search it on NAFDAC's register, the <a href="https://greenbook.nafdac.gov.ng/" rel="noopener">Greenbook</a>, and make sure the product name and maker match the pack. Fakes often print a number that doesn't exist or belongs to a different product.</li>
+<li><strong>Use the scratch code if there is one.</strong> Many medicines carry a scratch panel. Scratch it and text the PIN, free, to the number printed on the pack. A genuine product gets a reply confirming it. Don't use a phone number or website from a leaflet or a seller.</li>
+<li><strong>Look closely at the pack.</strong> Spelling mistakes in the name or maker ("Forzigar", "ORACIRE+"), blurry printing, a missing or broken seal, a missing expiry date or batch number, or a price far below normal are warning signs.</li>
+<li><strong>Buy from a licensed pharmacy.</strong> Open markets and roadside sellers are where NAFDAC most often finds fakes.</li>
+<li><strong>Report anything suspicious.</strong> Call NAFDAC free on <a href="tel:08001623322">0800-162-3322</a> or email <a href="mailto:sf.alert@nafdac.gov.ng">sf.alert@nafdac.gov.ng</a>. Report side effects to <a href="mailto:pharmacovigilance@nafdac.gov.ng">pharmacovigilance@nafdac.gov.ng</a>. If someone is very unwell after taking a medicine, go to a hospital now.</li>
+</ol>
+
+<h2 class="sec">About this tool</h2>
+<p>Every alert comes from NAFDAC's <a href="https://nafdac.gov.ng/category/recalls-and-alerts/">Recalls and Safety Alerts</a> page, which is checked daily. Searching a batch or NAFDAC number looks for it anywhere in the alert, including its product tables. Alerts sometimes name the genuine product's numbers next to the fake one's, so when your number turns up, read the highlighted sentence and the full alert to see which product it belongs to. Name searches also catch close misspellings. This is an independent tool and not part of NAFDAC; NAFDAC's own alert is always the final word.</p>
+</section>
+
+<footer>Built by <a href="https://ayoadeiyiade.vercel.app">Ayoade Victor Iyiade</a>. Open source on <a href="https://github.com/ayoadeiyiade/drug-alert-checker">GitHub</a>. Data from NAFDAC's public alerts. Searches run in your browser and aren't sent anywhere.</footer>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const day = d => { if (!d) return ""; const [y, m, dd] = d.split("-"); return `${+dd} ${MONTHS[+m - 1]} ${y}`; };
+  const normId = s => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const KIND = {falsified: "Fake / falsified", substandard: "Substandard or contaminated", unregistered: "Unregistered", banned: "Banned or withdrawn", recall: "Recall", safety: "Safety notice"};
+  const STOP = new Set(["the", "and", "for", "tablet", "tablets", "tabs", "capsule", "capsules", "caps", "syrup", "suspension", "injection", "drug", "drugs", "medicine", "fake", "nafdac", "batch", "number", "no"]);
+  let ALERTS = [], META = null, VOCAB = [], shown = 20;
+
+  function prepare(data) {
+    META = data;
+    const vocab = new Set();
+    ALERTS = data.alerts.map(a => {
+      const tables = (a.tables || []).map(t => t.map(r => r.join(" · ")).join("\n")).join("\n");
+      const full = [a.title, a.manufacturer, a.text, tables].join("\n");
+      const hay = full.toLowerCase();
+      (a.title + " " + a.manufacturer + " " + tables).toLowerCase().split(/[^a-z0-9+]+/).forEach(w => { if (w.length >= 4 && !/\d/.test(w)) vocab.add(w); });
+      return Object.assign({}, a, {full, hay, title_l: a.title.toLowerCase(), norm: normId(full)});
+    });
+    VOCAB = [...vocab];
+  }
+
+  function lev(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({length: b.length + 1}, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let best = i;
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        best = Math.min(best, cur[j]);
+      }
+      if (best > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  // the words a typed token could mean: itself, or close spellings found in alerts
+  function expand(tok) {
+    if (ALERTS.some(a => a.hay.includes(tok))) return {words: [tok], fixed: null};
+    if (tok.length < 5) return {words: [tok], fixed: null};
+    const max = tok.length >= 8 ? 2 : 1;
+    const close = VOCAB.map(w => [w, lev(tok, w, max)]).filter(x => x[1] <= max).sort((x, y) => x[1] - y[1]).map(x => x[0]).slice(0, 4);
+    return close.length ? {words: close, fixed: close[0]} : {words: [tok], fixed: null};
+  }
+
+  function idPattern(qn) { return new RegExp(qn.split("").map(c => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[^A-Za-z0-9]{0,2}"), "i"); }
+
+  function snippet(text, re) {
+    const m = re.exec(text);
+    if (!m) return "";
+    const s = Math.max(0, m.index - 110), e = Math.min(text.length, m.index + m[0].length + 110);
+    return (s ? "…" : "") + esc(text.slice(s, m.index)) + "<mark>" + esc(m[0]) + "</mark>" + esc(text.slice(m.index + m[0].length, e)) + (e < text.length ? "…" : "");
+  }
+
+  function search(q, type) {
+    const pool = ALERTS.filter(a => !type || a.product_type === type);
+    q = q.trim();
+    if (!q) return {mode: "latest", list: pool};
+    const qn = normId(q);
+    const looksLikeId = /\d/.test(q) && qn.length >= 4 && !q.split(/[^A-Za-z0-9]+/).some(w => /^[A-Za-z]{4,}$/.test(w));
+    if (looksLikeId) {
+      const re = idPattern(qn);
+      const hits = pool.filter(a => a.norm.includes(qn)).map(a => ({a, snip: snippet(a.full.replace(/\n/g, " "), re)}));
+      if (hits.length) return {mode: "id", qn, list: hits.map(h => h.a), snips: new Map(hits.map(h => [h.a, h.snip]))};
+    }
+    const toks = q.toLowerCase().split(/[^a-z0-9+]+/).filter(t => t.length >= 3 && !STOP.has(t) && !/^\d+(mg|ml|g|mcg|iu|kg|l)?$/.test(t));
+    if (!toks.length) return {mode: "none", list: [], looksLikeId};
+    const exp = toks.map(expand);
+    const scored = pool.map(a => {
+      let score = 0, all = true;
+      for (const e of exp) {
+        const inTitle = e.words.some(w => a.title_l.includes(w)), inBody = inTitle || e.words.some(w => a.hay.includes(w));
+        if (!inBody) all = false;
+        score += inTitle ? 3 : inBody ? 1 : 0;
+      }
+      return {a, score, all};
+    }).filter(x => x.all && x.score > 0).sort((x, y) => (y.score - x.score) || ((y.a.date || "") > (x.a.date || "") ? 1 : -1));
+    const fixed = exp.filter(e => e.fixed).map(e => e.fixed);
+    const words = exp.flatMap(e => e.words);
+    return {mode: "name", list: scored.map(x => x.a), fixed, words, looksLikeId};
+  }
+
+  function card(a, res) {
+    const kinds = (a.kinds || ["safety"]).map(k => `<span class="badge b-${esc(k)}">${esc(KIND[k] || k)}</span>`).join(" ");
+    const snip = res.snips && res.snips.get(a);
+    const ids = [];
+    if (a.batches && a.batches.length) ids.push(`Batch/lot: ${a.batches.slice(0, 12).map(b => `<span class="chip">${esc(b)}</span>`).join("")}${a.batches.length > 12 ? " …" : ""}`);
+    if (a.regs && a.regs.length) ids.push(`NAFDAC no. mentioned: ${a.regs.slice(0, 6).map(b => `<span class="chip">${esc(b)}</span>`).join("")}`);
+    if (a.all_batches) ids.push(`<strong>All batches affected</strong>`);
+    let bodyText = esc(a.text || "");
+    if (res.mode === "name" && res.words && res.words.length) {
+      const re = new RegExp("(" + res.words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+      bodyText = bodyText.replace(re, "<mark>$1</mark>");
+    }
+    const tables = (a.tables || []).map(t => `<div class="scroll"><table>${t.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`).join("");
+    return `<article class="card${snip ? " hit" : ""}">
+      <div class="meta">${kinds}<span>${day(a.date)}</span><span>${esc(a.product_type)}</span>${a.manufacturer ? `<span>${esc(a.manufacturer)}</span>` : ""}</div>
+      <h3><a href="${esc(a.url)}" rel="noopener" target="_blank">${esc(a.title)}</a></h3>
+      ${snip ? `<div class="found"><strong>Your number appears in this alert.</strong> Check whether it refers to the flagged product or the genuine one:<br>${snip}</div>` : ""}
+      ${ids.length ? `<div class="ids">${ids.join("<br>")}</div>` : ""}
+      ${(a.text || tables) ? `<details><summary>Details from the alert</summary>${tables}<div class="body">${bodyText}</div><p style="font-size:14px"><a href="${esc(a.url)}" rel="noopener" target="_blank">Read the full alert on nafdac.gov.ng</a></p></details>` : ""}
+    </article>`;
+  }
+
+  function render(pushUrl) {
+    const q = $("q").value, type = $("type").value;
+    const res = search(q, type);
+    const list = res.list;
+    let head = "";
+    if (res.mode === "latest") {
+      head = `<p class="res-head">Latest NAFDAC alerts${type ? " for " + esc(type.toLowerCase()) : ""}</p>`;
+    } else if (!list.length) {
+      head = `<div class="notice ok"><p><strong>No NAFDAC alert mentions “${esc(q.trim())}”${type ? " in " + esc(type.toLowerCase()) : ""}.</strong></p>
+        <p>That's good to know, but it doesn't prove the product is genuine: NAFDAC only publishes alerts for fakes it has found. ${res.looksLikeId ? "Check the number is typed exactly as on the pack, then " : ""}Use the checks below, starting with the NAFDAC number on the <a href="https://greenbook.nafdac.gov.ng/" rel="noopener">Greenbook</a>.</p></div>`;
+    } else if (res.mode === "id") {
+      head = `<div class="notice warn"><p><strong>${list.length} NAFDAC alert${list.length > 1 ? "s mention" : " mentions"} ${esc(q.trim())}.</strong> Read the highlighted part of each one: alerts sometimes list the genuine product's numbers next to the fake.</p><p>If it matches a flagged product, don't use it. Keep the pack and call NAFDAC free on <a href="tel:08001623322">0800-162-3322</a>.</p></div>`;
+    } else {
+      head = `<p class="res-head">${list.length} alert${list.length > 1 ? "s" : ""} mention${list.length > 1 ? "" : "s"} ${esc(q.trim())}${res.fixed && res.fixed.length ? ` <span style="font-weight:400;color:#4A4F57">(including close spellings: ${res.fixed.map(esc).join(", ")})</span>` : ""}</p>
+        <p class="status">A name match means NAFDAC issued an alert about that product, often a specific batch or a fake version. Compare the batch number and NAFDAC number on your pack with the alert.</p>`;
+    }
+    const n = res.mode === "latest" ? shown : Math.max(shown, 50);
+    $("out").innerHTML = head + list.slice(0, n).map(a => card(a, res)).join("") +
+      (list.length > n ? `<button class="more" id="more">Show more (${list.length - n} left)</button>` : "");
+    if ($("more")) $("more").addEventListener("click", () => { shown += 30; render(false); });
+    if (pushUrl) {
+      const p = new URLSearchParams();
+      if (q.trim()) p.set("q", q.trim());
+      if (type) p.set("type", type);
+      history.replaceState(null, "", p.toString() ? "?" + p : location.pathname);
+    }
+  }
+
+  fetch("data/alerts.json").then(r => r.json()).then(data => {
+    prepare(data);
+    $("status").textContent = `${ALERTS.length} NAFDAC alerts. Newest: ${day(META.newest_alert)}. Checked daily.`;
+    const p = new URLSearchParams(location.search);
+    if (p.get("q")) $("q").value = p.get("q");
+    if (p.get("type")) $("type").value = p.get("type");
+    render(false);
+    $("f").addEventListener("submit", e => { e.preventDefault(); shown = 20; render(true); });
+    let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { shown = 20; render(true); }, 250); });
+    $("type").addEventListener("change", () => { shown = 20; render(true); });
+  }).catch(() => { $("status").textContent = "NAFDAC alerts could not be loaded. Please refresh."; });
+})();
+</script>
+</body>
+</html>

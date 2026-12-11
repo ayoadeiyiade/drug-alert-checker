@@ -1,0 +1,35 @@
+name: update alerts
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # daily, 05:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", "tests/**", ".github/workflows/update.yml", "requirements.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - run: python scripts/scrape.py
+      - name: Commit changes
+        run: |
+          git config user.name "drug-alert-checker bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public/data
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Update NAFDAC alerts ($(date -u +%Y-%m-%d))" && git pull --rebase && git push; fi
