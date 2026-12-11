@@ -105,7 +105,7 @@ def norm_id(s: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", s.upper())
 
 
-DATE_LIKE = re.compile(r"^((19|20)\d{2}|\d{1,2}[/-]\d{2,4}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})$")
+DATE_LIKE = re.compile(r"^((19|20)\d{2}|(0?[1-9]|1[0-2])[/-]((19|20)\d{2}|\d{2})|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})$")
 
 
 def keep_id(tok: str) -> bool:
